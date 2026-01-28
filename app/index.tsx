@@ -1,4 +1,2 @@
-export default function Index() {
-  return null;
-}
+export { default } from './(tabs)/index';
 

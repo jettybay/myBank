@@ -42,3 +42,24 @@ All warnings have been resolved:
 - ✅ SafeAreaView deprecated warning - FIXED
 - ✅ expo-av deprecation - FIXED (migrated to expo-video)
 
+## Issue 7: Fix Expo Doctor Issues ✅ COMPLETED
+### 7a: Remove Duplicate Lock Files
+- [x] Deleted `yarn.lock`
+- [x] Deleted `package-lock.json`
+- ✅ Only `pnpm-lock.yaml` remains for consistent CI environments
+
+### 7b: Fix Metro Config
+- [x] Removed `config.resolver.unstable_enableSymlinks = true` from `metro.config.js`
+- ✅ Adopted recommended values from `expo/metro-config`
+
+### 7c: Install Missing Peer Dependency
+- [x] Installed `react-native-svg` (required by `react-native-chart-kit`)
+- ✅ App will no longer crash outside of Expo Go
+
+### 7d: Fix Version Mismatch
+- [x] Updated `@react-navigation/drawer` from `^7.7.13` to `^7.5.0`
+- ✅ Matches expected version required by Expo SDK
+
+### Final Results
+- ✅ All 17/17 expo-doctor checks passed
+

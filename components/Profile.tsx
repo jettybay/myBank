@@ -56,8 +56,6 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     paddingLeft: 20,
-    marginTop: -10,
-    bottom: 8,
     alignItems: 'center',
   },
   avatar: {

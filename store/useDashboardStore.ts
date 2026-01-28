@@ -7,10 +7,12 @@ interface DashboardState {
   totalFunds: number;
   isLoading: boolean;
   isRefreshing: boolean;
+  isBalanceVisible: boolean;
   
   // Actions
   refresh: () => Promise<void>;
   updateBalances: (data: Partial<DashboardState>) => void;
+  toggleBalanceVisibility: () => void;
 }
 
 export const useDashboardStore = create<DashboardState>((set) => ({
@@ -19,6 +21,7 @@ export const useDashboardStore = create<DashboardState>((set) => ({
   totalFunds: 400000,
   isLoading: false,
   isRefreshing: false,
+  isBalanceVisible: true,
 
   refresh: async () => {
     set({ isRefreshing: true });
@@ -39,6 +42,10 @@ export const useDashboardStore = create<DashboardState>((set) => ({
 
   updateBalances: (data: Partial<DashboardState>) => {
     set((state) => ({ ...state, ...data }));
+  },
+
+  toggleBalanceVisibility: () => {
+    set((state) => ({ isBalanceVisible: !state.isBalanceVisible }));
   },
 }));
 

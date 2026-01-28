@@ -21,7 +21,7 @@ const Dashboard: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
         <Profile />
       </View>
@@ -55,8 +55,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   header: {
-    paddingHorizontal: 16,
-    paddingTop: 10,
+    paddingHorizontal: 16, // Keep horizontal padding
+    paddingVertical: 10, // Add vertical spacing around the profile
   },
   scrollView: {
     flex: 1,

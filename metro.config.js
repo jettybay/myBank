@@ -13,7 +13,27 @@ const extraNodeModules = {
 };
 
 config.resolver.unstable_extraNodeModules = extraNodeModules;
-config.resolver.unstable_enableSymlinks = true;
+
+// Fix for pnpm symlinks
+config.resolver.nodeModulesPaths = [
+  path.resolve(__dirname, 'node_modules'),
+];
+
+// Explicitly map packages that have subpath imports
+const mappedModules = [
+  'abort-controller',
+  'query-string',
+  'react-is',
+  '@react-native/normalize-colors',
+];
+
+mappedModules.forEach((mod) => {
+  config.resolver.unstable_extraNodeModules[mod] = path.join(
+    __dirname,
+    'node_modules/.pnpm',
+    mod + '*'
+  );
+});
 
 module.exports = config;
 
