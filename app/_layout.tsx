@@ -1,4 +1,3 @@
-import ButtomTabs from '@/components/ButtomTabs';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Slot, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -55,10 +54,10 @@ export default function RootLayout() {
     return (
       <GestureHandlerRootView style={{ flex: 1 }}>
         <View style={styles.container}>
-          <View style={styles.content}>
+          {/* <View style={styles.content}> */}
             {/* Loading indicator or splash content */}
           </View>
-        </View>
+        {/* </View> */}
       </GestureHandlerRootView>
     );
   }
@@ -67,10 +66,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <StatusBar style="auto" />
       <View style={styles.container}>
-        <View style={styles.content}>
-          <Slot />
-        </View>
-        <ButtomTabs />
+        <Slot />
       </View>
     </GestureHandlerRootView>
   );
@@ -80,8 +76,5 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-  },
-  content: {
-    flex: 1,
   },
 });

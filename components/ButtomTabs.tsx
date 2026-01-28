@@ -24,7 +24,7 @@ interface TabItem {
 // Moved tabs data outside the component to prevent re-creation on every render.
 const TABS: TabItem[] = [
   {
-    route: '/', // Using '/' for the root tab is a more standard convention.
+    route: '/',
     label: 'Home',
     icon: require('@/assets/Home.png'),
   },
@@ -94,9 +94,11 @@ const ButtomTabs: React.FC = () => {
 
   // More robust logic to determine if a tab is active.
   const isActive = (route: string) => {
+    // The root path '/' is a special case and should only match exactly.
     if (route === '/') {
       return pathname === '/';
     }
+    // For other routes, check if the current path starts with the tab's route.
     return pathname.startsWith(route);
   };
 
@@ -118,7 +120,7 @@ export default ButtomTabs;
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    marginTop: -20,
+    marginTop: 10,
     marginBottom: 20,
     marginHorizontal: 30,
     justifyContent: 'space-between',
